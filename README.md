@@ -40,3 +40,10 @@ python3 -m unittest discover -s tests -v
 - [iban-validator](https://github.com/dmitrenkoivan/iban-validator) — Full Python library & CLI for ISO 13616 IBAN validation (91 countries)
 - [isin-validation-scripts](https://github.com/dmitrenkoivan/isin-validation-scripts) — Single-file ISIN validators in 8 languages (Python, JS, HTML, PHP, C#, C++, Java, VBA)
 - [iban-validation-scripts](https://github.com/dmitrenkoivan/iban-validation-scripts) — Minimal IBAN validators in 8 languages (all 91 countries + per-country)
+
+## License & Legal Notice
+
+- **Code License:** Released under the [MIT License](./LICENSE).
+- **OpenFIGI API:** Instrument metadata is queried live from the [OpenFIGI API](https://www.openfigi.com/) (Bloomberg L.P.) subject to OpenFIGI's Terms of Use. No OpenFIGI data is stored, cached, or redistributed by this repository.
+- **GLEIF API:** LEI and ISIN-to-LEI mapping data is queried live from the [GLEIF API](https://www.gleif.org/) (published by GLEIF under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)).
+- **Disclaimer:** Provided for engineering, educational, and operational reference only; does not constitute financial, investment, legal, or regulatory advice.
