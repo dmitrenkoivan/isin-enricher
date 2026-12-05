@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "isin-enricher"
+version = "0.1.0"
+description = "Zero-dependency ISO 6166 ISIN validator and live OpenFIGI/GLEIF enricher"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+isin-enrich = "isin_enricher.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
