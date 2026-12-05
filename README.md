@@ -1,25 +1,42 @@
 # ISIN Enricher (Global Securities & Custody Lookup)
 
-A lightweight, zero-dependency Python tool that validates an **ISIN (ISO 6166)** and queries **live global public APIs**—with **no local database copies**—to return instrument and issuer metadata for securities and custody operations:
+A lightweight, zero-dependency Python tool that validates an **ISIN (ISO 6166)** and enriches it **live** from global public registries—with **no local database copies**—to return instrument and legal-entity metadata for securities and custody operations.
 
-1. **Offline ISO 6166 Check:** Normalizes the ISIN and verifies format + Luhn mod-10 check digit before making any network call.
-2. **OpenFIGI API (`api.openfigi.com`):** Returns security name, ticker, market sector, security type, exchange code, and FIGI / Composite FIGI / Share Class FIGI.
-3. **GLEIF API (`api.gleif.org`):** Returns the issuer's **LEI (Legal Entity Identifier)**, legal name, jurisdiction, entity status, registration status, and headquarters address (via the ANNA–GLEIF ISIN-to-LEI mapping).
+## Where This Can Be Used
+
+- **Custody & Post-Trade Operations:** Enriching incoming settlement instructions, corporate action notices, or unmatched trade breaks with issuer LEI, security type, and primary exchange codes.
+- **Security Master & Reference Data Onboarding:** Quick pre-checks when adding new global or European equities, ETFs, or bonds into a portfolio accounting or back-office system.
+- **Regulatory Reporting (MiFID II / EMIR / SFTR):** Cross-checking that an instrument's **ISIN** maps cleanly to the issuer's active **LEI** (Legal Entity Identifier) without maintaining local bulk files.
+- **Compliance & Risk Screening:** Verifying issuer legal name, jurisdiction, and entity status (`ACTIVE` / `ISSUED`) during counterparty or instrument due diligence.
+
+## How It Works (Step-by-Step)
+
+1. **Offline ISO 6166 Validation:** Normalizes the input and checks strict ASCII format plus the Luhn mod-10 check digit. Invalid ISINs fail immediately without making any network requests.
+2. **Live Instrument Lookup (OpenFIGI API):** Sends a `POST` request to `https://api.openfigi.com/v3/mapping` to retrieve the security name, ticker, exchange code, security type, market sector, and FIGI identifiers (`figi`, `compositeFIGI`, `shareClassFIGI`).
+3. **Live Issuer Lookup (GLEIF API):** Queries `https://api.gleif.org/api/v1/lei-records?filter[isin]=...` (backed by the ANNA–GLEIF ISIN-to-LEI mapping) to retrieve the issuer's LEI, legal name, jurisdiction, entity/registration status, and headquarters address.
+4. **Resilient Output:** If one external API is unavailable or has no mapping, the tool still returns all data retrieved from the other source alongside a clear warning.
 
 ## Quickstart
 
 ```bash
-# Pretty report for global/EU securities (Apple, Heineken, BASF, iShares MSCI World)
+# Human-readable report (Apple, Heineken, BASF)
 PYTHONPATH=src python3 -m isin_enricher US0378331005 NL0000009165 DE000BASF111
 
-# JSON output for downstream pipelines
+# JSON output for scripts and data pipelines
 PYTHONPATH=src python3 -m isin_enricher NL0000009165 --json
 ```
 
-*(Optional)* Set `OPENFIGI_API_KEY` in your environment for higher OpenFIGI rate limits; both APIs work without a key for standard single lookups.
+*(Optional)* Set `OPENFIGI_API_KEY` in your environment for higher OpenFIGI rate limits; both APIs work without a key for standard lookups.
 
 ## Run Tests
 
 ```bash
 python3 -m unittest discover -s tests -v
 ```
+
+## Related Projects
+
+- [isin-validator](https://github.com/dmitrenkoivan/isin-validator) — Full Python library & CLI for offline ISO 6166 ISIN validation
+- [iban-validator](https://github.com/dmitrenkoivan/iban-validator) — Full Python library & CLI for ISO 13616 IBAN validation (91 countries)
+- [isin-validation-scripts](https://github.com/dmitrenkoivan/isin-validation-scripts) — Single-file ISIN validators in 8 languages (Python, JS, HTML, PHP, C#, C++, Java, VBA)
+- [iban-validation-scripts](https://github.com/dmitrenkoivan/iban-validation-scripts) — Minimal IBAN validators in 8 languages (all 91 countries + per-country)
