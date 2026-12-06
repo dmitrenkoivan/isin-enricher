@@ -38,8 +38,8 @@ python3 -m unittest discover -s tests -v
 
 - [isin-validator](https://github.com/dmitrenkoivan/isin-validator) — Full Python library & CLI for offline ISO 6166 ISIN validation
 - [iban-validator](https://github.com/dmitrenkoivan/iban-validator) — Full Python library & CLI for ISO 13616 IBAN validation (91 countries)
-- [isin-validation-scripts](https://github.com/dmitrenkoivan/isin-validation-scripts) — Single-file ISIN validators in 8 languages (Python, JS, HTML, PHP, C#, C++, Java, VBA)
-- [iban-validation-scripts](https://github.com/dmitrenkoivan/iban-validation-scripts) — Minimal IBAN validators in 8 languages (all 91 countries + per-country)
+- [isin-validation-scripts](https://github.com/dmitrenkoivan/isin-validation-scripts) — Single-file ISIN validators in 9 languages (Python, JS, HTML, PHP, C#, C++, Java, Go, VBA)
+- [iban-validation-scripts](https://github.com/dmitrenkoivan/iban-validation-scripts) — Minimal IBAN validators in 9 languages (all 91 countries + per-country)
 
 ## License & Legal Notice
 
