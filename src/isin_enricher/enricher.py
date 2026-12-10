@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Ivan Dmytrenko (https://github.com/dmitrenkoivan/isin-enricher)
+# SPDX-License-Identifier: Apache-2.0
 """Validate ISINs (ISO 6166) and enrich them live via OpenFIGI and GLEIF."""
 
 from __future__ import annotations

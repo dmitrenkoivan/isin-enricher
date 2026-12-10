@@ -46,7 +46,7 @@ python3 -m unittest discover -s tests -v
 
 ## License & Legal Notice
 
-- **Code License:** Released under the [MIT License](./LICENSE).
+- **Code License:** Released under the [Apache-2.0 License](./LICENSE) (see [NOTICE](./NOTICE) for required attribution to Ivan Dmytrenko and this repository).
 - **OpenFIGI API:** Instrument metadata is queried live from the [OpenFIGI API](https://www.openfigi.com/) (Bloomberg L.P.) subject to OpenFIGI's Terms of Use. No OpenFIGI data is stored, cached, or redistributed by this repository.
 - **GLEIF API:** LEI and ISIN-to-LEI mapping data is queried live from [`api.gleif.org`](https://api.gleif.org/api/v1/lei-records). GLEIF data is dedicated to the public domain under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/), and API access is subject to the [GLEIF LEI Data Terms of Use](https://www.gleif.org/en/meta/lei-data-terms-of-use/) (including fair-use/rate-limit rules).
 - **Disclaimer:** Provided for engineering, educational, and operational reference only; does not constitute financial, investment, legal, or regulatory advice.
