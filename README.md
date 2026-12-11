@@ -26,6 +26,18 @@ PYTHONPATH=src python3 -m isin_enricher US0378331005 NL0000009165 DE000BASF111
 PYTHONPATH=src python3 -m isin_enricher NL0000009165 --json
 ```
 
+### Use as a Python library
+
+```python
+from isin_enricher import enrich_isin, is_valid_isin
+
+assert is_valid_isin("NL0000009165") is True
+
+info = enrich_isin("NL0000009165")
+print(info["gleif"]["issuer"]["legalName"])
+print(info["openfigi"]["listings"][0]["ticker"])
+```
+
 *(Optional)* Set `OPENFIGI_API_KEY` in your environment for higher OpenFIGI rate limits; both APIs work without a key for standard lookups.
 
 ## Run Tests
